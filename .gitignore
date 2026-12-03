@@ -1,18 +1,8 @@
-# Dependencies and local runtime data
-**/node_modules/
-backend-unified/data/pg/
-**/.env
-**/.env.*
+node_modules/
+.env
+.env.*
 !.env.example
-
-# Logs and local build output
-**/*.log
-**/dist/
-**/build/
-**/.cache/
-
-# OS/editor files
-.DS_Store
-Thumbs.db
-.vscode/
-
+dist/
+build/
+coverage/
+data/
