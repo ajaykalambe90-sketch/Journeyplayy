@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="980" viewBox="0 0 1340 980" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1340" height="980" fill="#ffffff"/>
+  <defs>
+    <marker id="er" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3a894"/>
+    </marker>
+  </defs>
+  <text x="32" y="40" font-size="19" font-weight="700" fill="#16202a">JourneyPlay — entity–relationship diagram</text>
+  <text x="32" y="62" font-size="13" fill="#5f6b76">11 PostgreSQL tables. Every booking-app table cascades from users and travel_bookings; MongoDB holds the video catalogue separately.</text>
+
+  <!-- users -->
+  <g>
+    <rect x="30" y="96" width="350" height="168" rx="10" fill="#ffffff" stroke="#16202a"/>
+    <rect x="30" y="96" width="350" height="34" rx="10" fill="#16202a"/>
+    <text x="46" y="118" font-size="13" font-weight="700" fill="#faf5ec">users</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="46" y="152" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="46" y="172">name · email (unique) · phone</text>
+      <text x="46" y="192">password_hash · role · is_verified</text>
+      <text x="46" y="212">failed_attempts · locked_until</text>
+      <text x="46" y="232">created_at · updated_at</text>
+      <text x="46" y="252" font-size="10.8" fill="#5f6b76">one row per traveller; lockout after failed logins</text>
+    </g>
+  </g>
+
+  <!-- travel_bookings -->
+  <g>
+    <rect x="470" y="96" width="400" height="228" rx="10" fill="#ffffff" stroke="#0e6b60"/>
+    <rect x="470" y="96" width="400" height="34" rx="10" fill="#0e6b60"/>
+    <text x="486" y="118" font-size="13" font-weight="700" fill="#faf5ec">travel_bookings</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="486" y="152" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="486" y="172">FK  user_id → users.id</text>
+      <text x="486" y="192">FK  schedule_id → transport_schedules.id</text>
+      <text x="486" y="212">journey_date · class_type · passengers (jsonb)</text>
+      <text x="486" y="232">cab_consent · cab_pickup/drop_location</text>
+      <text x="486" y="252">total_amount · fare (jsonb) · pnr</text>
+      <text x="486" y="272">status · payment_status</text>
+      <text x="486" y="292">FK  hotel_booking_id · cab_booking_id</text>
+      <text x="486" y="312" font-size="10.8" fill="#5f6b76">the trip anchor: every add-on carries this id</text>
+    </g>
+  </g>
+
+  <!-- transport_schedules -->
+  <g>
+    <rect x="960" y="96" width="350" height="208" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="960" y="96" width="350" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="976" y="118" font-size="13" font-weight="700" fill="#16202a">transport_schedules</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="976" y="152" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="976" y="172">transport_type ('train' | 'bus')</text>
+      <text x="976" y="192">operator_name/code · vehicle_name/number</text>
+      <text x="976" y="212">origin_code/name · destination_code/name</text>
+      <text x="976" y="232">departure_time · arrival_time · duration_minutes</text>
+      <text x="976" y="252">days_of_operation text[]</text>
+      <text x="976" y="272">class_types jsonb · base_fare · available_seats</text>
+      <text x="976" y="292" font-size="10.8" fill="#5f6b76">index: (origin_code, destination_code, type)</text>
+    </g>
+  </g>
+
+  <!-- refresh_tokens -->
+  <g>
+    <rect x="30" y="318" width="350" height="140" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="30" y="318" width="350" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="46" y="340" font-size="13" font-weight="700" fill="#16202a">refresh_tokens</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="46" y="374" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="46" y="394">FK  user_id → users.id (cascade)</text>
+      <text x="46" y="414">token_hash (unique) · expires_at</text>
+      <text x="46" y="434">revoked_at · created_at</text>
+    </g>
+  </g>
+
+  <!-- otp_codes -->
+  <g>
+    <rect x="30" y="486" width="350" height="140" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="30" y="486" width="350" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="46" y="508" font-size="13" font-weight="700" fill="#16202a">otp_codes</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="46" y="542" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="46" y="562">FK  user_id → users.id (cascade)</text>
+      <text x="46" y="582">purpose · code_hash · expires_at</text>
+      <text x="46" y="602">used · attempts · created_at</text>
+    </g>
+  </g>
+
+  <!-- saved_places -->
+  <g>
+    <rect x="30" y="654" width="350" height="150" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="30" y="654" width="350" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="46" y="676" font-size="13" font-weight="700" fill="#16202a">saved_places</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="46" y="710" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="46" y="730">FK  user_id → users.id (cascade)</text>
+      <text x="46" y="750">FK  booking_id → travel_bookings.id</text>
+      <text x="46" y="770">FK  place_id → local_recommendations.id</text>
+      <text x="46" y="790" font-size="10.8" fill="#5f6b76">UNIQUE (user_id, booking_id, place_id)</text>
+    </g>
+  </g>
+
+  <!-- hotel_suggestions -->
+  <g>
+    <rect x="470" y="366" width="400" height="200" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="470" y="366" width="400" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="486" y="388" font-size="13" font-weight="700" fill="#16202a">hotel_suggestions</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="486" y="422" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="486" y="442">name · address · city · station_code</text>
+      <text x="486" y="462">distance_km · rating · price_per_night</text>
+      <text x="486" y="482">amenities jsonb · images jsonb · room_types jsonb</text>
+      <text x="486" y="502">check_in_time · check_out_time</text>
+      <text x="486" y="522">accepts_late_arrival · description</text>
+      <text x="486" y="546" font-size="10.8" fill="#5f6b76">index: station_code — powers “near your platform”</text>
+    </g>
+  </g>
+
+  <!-- local_recommendations -->
+  <g>
+    <rect x="470" y="602" width="400" height="190" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="470" y="602" width="400" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="486" y="624" font-size="13" font-weight="700" fill="#16202a">local_recommendations</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="486" y="658" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="486" y="678">destination · category · name</text>
+      <text x="486" y="698">description · address · rating</text>
+      <text x="486" y="718">price_level · opening_hours</text>
+      <text x="486" y="738">distance_from_station · tags text[]</text>
+      <text x="486" y="758">image_url</text>
+      <text x="486" y="778" font-size="10.8" fill="#5f6b76">index: destination</text>
+    </g>
+  </g>
+
+  <!-- hotel_bookings -->
+  <g>
+    <rect x="960" y="336" width="350" height="190" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="960" y="336" width="350" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="976" y="358" font-size="13" font-weight="700" fill="#16202a">hotel_bookings</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="976" y="392" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="976" y="412">FK  travel_booking_id → travel_bookings</text>
+      <text x="976" y="432">FK  user_id · FK  hotel_id</text>
+      <text x="976" y="452">hotel_name · hotel_snapshot jsonb</text>
+      <text x="976" y="472">room_type jsonb · check_in/out_date</text>
+      <text x="976" y="492">guests · rooms · nights · total_amount</text>
+      <text x="976" y="512">reference (unique) · status</text>
+    </g>
+  </g>
+
+  <!-- cab_bookings -->
+  <g>
+    <rect x="960" y="566" width="350" height="190" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="960" y="566" width="350" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="976" y="588" font-size="13" font-weight="700" fill="#16202a">cab_bookings</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="976" y="622" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="976" y="642">FK  travel_booking_id · FK  user_id</text>
+      <text x="976" y="662">status · pickup/drop_location</text>
+      <text x="976" y="682">pickup_time · estimated_fare · actual_fare</text>
+      <text x="976" y="702">provider · driver_details jsonb</text>
+      <text x="976" y="722">consent_given_at · confirmed_at</text>
+      <text x="976" y="742">driver_assigned_at · completed_at</text>
+    </g>
+  </g>
+
+  <!-- ott_bundles -->
+  <g>
+    <rect x="470" y="820" width="400" height="130" rx="10" fill="#ffffff" stroke="#d3c8b5"/>
+    <rect x="470" y="820" width="400" height="34" rx="10" fill="#f3ecdf"/>
+    <text x="486" y="842" font-size="13" font-weight="700" fill="#16202a">ott_bundles</text>
+    <g font-size="11.4" fill="#485a68">
+      <text x="486" y="876" fill="#16202a" font-weight="700">PK  id  BIGSERIAL</text>
+      <text x="486" y="896">FK  travel_booking_id · FK  user_id</text>
+      <text x="486" y="916">bundle_type · content_pack · duration_minutes</text>
+      <text x="486" y="936">price · status · started_at · expires_at</text>
+    </g>
+  </g>
+
+  <!-- relationships -->
+  <g stroke="#b3a894" stroke-width="1.5" fill="none">
+    <path d="M205 264 L205 316" marker-end="url(#er)"/>
+    <path d="M330 264 L446 264 L446 556 L384 556" marker-end="url(#er)"/>
+    <path d="M30 200 L14 200 L14 729 L28 729" marker-end="url(#er)"/>
+    <path d="M380 210 L468 210" marker-end="url(#er)"/>
+    <path d="M870 210 L958 200" marker-end="url(#er)"/>
+    <path d="M670 324 L670 364" marker-end="url(#er)"/>
+    <path d="M870 400 L958 420" marker-end="url(#er)"/>
+    <path d="M870 470 L958 600" marker-end="url(#er)"/>
+    <path d="M670 324 L670 818" marker-end="url(#er)"/>
+    <path d="M470 690 L382 720" marker-end="url(#er)"/>
+  </g>
+  <g font-size="10.6" fill="#5f6b76">
+    <text x="212" y="294">1 : N</text>
+    <text x="452" y="330">1 : N</text>
+    <text transform="rotate(-90 12 470)" x="12" y="470">1 : N</text>
+    <text x="410" y="202">1 : N</text>
+    <text x="895" y="196">N : 1</text>
+    <text x="676" y="348">N : 1</text>
+    <text x="880" y="404">1 : N</text>
+    <text x="880" y="520">1 : N</text>
+    <text x="676" y="700">1 : N</text>
+    <text x="404" y="700">N : 1</text>
+  </g>
+
+  <!-- mongo note -->
+  <rect x="30" y="836" width="350" height="114" rx="10" fill="#faf5ec" stroke="#b3a894" stroke-dasharray="5 4"/>
+  <text x="46" y="862" font-size="12.5" font-weight="700" fill="#16202a">MongoDB — journeyplay-streaming</text>
+  <text x="46" y="884" font-size="11.3" fill="#485a68">collection: videos</text>
+  <text x="46" y="904" font-size="11.3" fill="#485a68">title · genres[] · durationMinutes</text>
+  <text x="46" y="922" font-size="11.3" fill="#485a68">contentPack · language · year</text>
+  <text x="46" y="942" font-size="10.8" fill="#5f6b76">read-only catalogue joined in the service layer</text>
+</svg>

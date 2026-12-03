@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="800" viewBox="0 0 1220 800" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1220" height="800" fill="#ffffff"/>
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6b76"/>
+    </marker>
+  </defs>
+  <text x="32" y="40" font-size="19" font-weight="700" fill="#16202a">JourneyPlay — frontend component structure</text>
+  <text x="32" y="62" font-size="13" fill="#5f6b76">Pages compose feature components; components read shared state through hooks; hooks call one API client.</text>
+
+  <!-- Pages column -->
+  <rect x="28" y="92" width="286" height="668" rx="14" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="46" y="118" font-size="13.5" font-weight="700" fill="#16202a">pages/ (12)</text>
+  <g font-size="11.8" fill="#485a68">
+    <text x="46" y="144">HomePage — hero, search, carousel</text>
+    <text x="46" y="166">LoginPage / RegisterPage (OTP)</text>
+    <text x="46" y="188">DashboardPage — KPIs, spend chart</text>
+    <text x="46" y="210">TrainBookingPage — 6-step wizard</text>
+    <text x="46" y="232">HotelBookingPage — stay + rooms</text>
+    <text x="46" y="254">TripDetailPage — 6 tabs</text>
+    <text x="46" y="276">MyTripsPage — filter + list</text>
+    <text x="46" y="298">LocalDiscoveryPage — guide board</text>
+    <text x="46" y="320">OttBundlesPage — micro-OTT packs</text>
+    <text x="46" y="342">OttPassesPage — active passes</text>
+    <text x="46" y="364">NotFoundPage</text>
+  </g>
+  <rect x="44" y="386" width="254" height="86" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="58" y="406" font-size="12" font-weight="700" fill="#16202a">App.jsx (shell)</text>
+  <text x="58" y="424" font-size="11.2" fill="#5f6b76">Routes · AnimatePresence</text>
+  <text x="58" y="441" font-size="11.2" fill="#5f6b76">PageTransition · ScrollAndFocus</text>
+  <text x="58" y="458" font-size="11.2" fill="#5f6b76">skip link · footer · Toaster</text>
+
+  <rect x="44" y="492" width="254" height="120" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="58" y="512" font-size="12" font-weight="700" fill="#16202a">ui/ primitives (4)</text>
+  <text x="58" y="530" font-size="11.2" fill="#5f6b76">Modal + Toaster (focus trap, Esc)</text>
+  <text x="58" y="547" font-size="11.2" fill="#5f6b76">Select (portal listbox, keyboard)</text>
+  <text x="58" y="564" font-size="11.2" fill="#5f6b76">SkeletonLoader (7 skeleton kinds)</text>
+  <text x="58" y="581" font-size="11.2" fill="#5f6b76">motion.jsx (variants, TabPanel)</text>
+  <text x="58" y="600" font-size="11" fill="#5f6b76">reduced-motion aware</text>
+
+  <!-- Components column -->
+  <rect x="344" y="92" width="356" height="668" rx="14" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="362" y="118" font-size="13.5" font-weight="700" fill="#16202a">components/ (34)</text>
+  <g font-size="11.6" fill="#485a68">
+    <text x="362" y="142" font-weight="700" fill="#16202a">booking/ (11)</text>
+    <text x="362" y="162">StepProgress · TrainSearchForm · TrainResultsList</text>
+    <text x="362" y="182">ClassSelection · PassengerForm · BookingSummary</text>
+    <text x="362" y="202">PriceBreakdown · OTTBundleUpsell · CabConsentModal</text>
+    <text x="362" y="222">BookingReview · PaymentStep</text>
+    <text x="362" y="250" font-weight="700" fill="#16202a">hotel/ (4)</text>
+    <text x="362" y="270">HotelSearchForm · HotelResultsList</text>
+    <text x="362" y="290">RoomSelection · GuestForm</text>
+    <text x="362" y="318" font-weight="700" fill="#16202a">trip/ (6)</text>
+    <text x="362" y="338">TripTabs · TripCard · TripStatusBadge</text>
+    <text x="362" y="358">JourneyHeroCard · CabTrackingWidget · OTTPassWidget</text>
+    <text x="362" y="386" font-weight="700" fill="#16202a">discovery/ (6)</text>
+    <text x="362" y="406">DiscoveryBoard · CategoryFilter · PlaceCard</text>
+    <text x="362" y="426">PlaceDetailModal · DistanceBadge · SavePlaceButton</text>
+    <text x="362" y="454" font-weight="700" fill="#16202a">home/ (1) · shared (2)</text>
+    <text x="362" y="474">DestinationCarousel</text>
+    <text x="362" y="494">Navigation · ProtectedRoute</text>
+  </g>
+  <rect x="360" y="518" width="324" height="96" rx="9" fill="#faf5ec" stroke="#e4dccd"/>
+  <text x="374" y="540" font-size="12" font-weight="700" fill="#16202a">Design system — styles.css (2.9k lines)</text>
+  <text x="374" y="558" font-size="11.2" fill="#5f6b76">tokens (@layer): ink / cream / saffron / teal</text>
+  <text x="374" y="575" font-size="11.2" fill="#5f6b76">glass surfaces, buttons, chips, badges, tabs</text>
+  <text x="374" y="592" font-size="11.2" fill="#5f6b76">light + dark theme blocks, print-safe contrast</text>
+
+  <!-- Hooks and context -->
+  <rect x="730" y="92" width="240" height="668" rx="14" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="748" y="118" font-size="13.5" font-weight="700" fill="#16202a">hooks/ (9)</text>
+  <g font-size="11.4" fill="#485a68">
+    <text x="748" y="142">useAuth · useBooking</text>
+    <text x="748" y="164">useTrip · useTrips</text>
+    <text x="748" y="186">useLocalDiscovery</text>
+    <text x="748" y="208">useOttCatalog</text>
+    <text x="748" y="230">useCabTracking</text>
+    <text x="748" y="252">useTheme · useToast</text>
+  </g>
+  <text x="748" y="292" font-size="13.5" font-weight="700" fill="#16202a">context/ (5)</text>
+  <g font-size="11.4" fill="#485a68">
+    <text x="748" y="316">AuthContext</text>
+    <text x="748" y="338">BookingContext</text>
+    <text x="748" y="360">TripContext</text>
+    <text x="748" y="382">ThemeContext</text>
+    <text x="748" y="404">ToastContext</text>
+  </g>
+  <rect x="744" y="430" width="212" height="150" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="758" y="452" font-size="12" font-weight="700" fill="#16202a">State ownership</text>
+  <text x="758" y="472" font-size="11.1" fill="#5f6b76">Auth: session in</text>
+  <text x="758" y="489" font-size="11.1" fill="#5f6b76">localStorage</text>
+  <text x="758" y="510" font-size="11.1" fill="#5f6b76">Booking: wizard draft</text>
+  <text x="758" y="527" font-size="11.1" fill="#5f6b76">Trip: one booking +</text>
+  <text x="758" y="544" font-size="11.1" fill="#5f6b76">add-on snapshots</text>
+  <text x="758" y="565" font-size="11.1" fill="#5f6b76">Theme: data-theme on html</text>
+
+  <!-- services -->
+  <rect x="1004" y="92" width="188" height="420" rx="14" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="1020" y="118" font-size="13.5" font-weight="700" fill="#16202a">services/utils</text>
+  <g font-size="11.1" fill="#485a68">
+    <text x="1020" y="142">api.js — 40 calls</text>
+    <text x="1020" y="162">readSession / writeSession</text>
+    <text x="1020" y="182">refreshSession (401)</text>
+    <text x="1020" y="202">ApiError {status, code}</text>
+    <text x="1020" y="230" fill="#16202a" font-weight="700">utils/ (5)</text>
+    <text x="1020" y="250">constants.js — stations,</text>
+    <text x="1020" y="266">classes, packs, categories</text>
+    <text x="1020" y="286">priceHelpers — fares</text>
+    <text x="1020" y="306">dateHelpers — arrival,</text>
+    <text x="1020" y="322">late-night windows</text>
+    <text x="1020" y="342">placeHelpers — open-now,</text>
+    <text x="1020" y="358">price glyph, distance</text>
+    <text x="1020" y="378">validation.js</text>
+  </g>
+  <rect x="1004" y="532" width="188" height="228" rx="14" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="1020" y="558" font-size="13.5" font-weight="700" fill="#16202a">Browser APIs</text>
+  <g font-size="11.1" fill="#485a68">
+    <text x="1020" y="582">localStorage session</text>
+    <text x="1020" y="602">matchMedia</text>
+    <text x="1020" y="622">(reduced motion,</text>
+    <text x="1020" y="638">colour scheme)</text>
+    <text x="1020" y="662">fetch + AbortController</text>
+    <text x="1020" y="686">history / routing</text>
+    <text x="1020" y="714">Intl.NumberFormat (₹)</text>
+    <text x="1020" y="738">Date / toLocaleDateString</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="314" y1="300" x2="340" y2="300" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar2)"/>
+  <line x1="700" y1="300" x2="726" y2="300" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar2)"/>
+  <line x1="970" y1="300" x2="1000" y2="300" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar2)"/>
+  <text x="600" y="782" font-size="11" fill="#5f6b76">Data flows left to right: page → component → hook → context → API client → Express</text>
+</svg>

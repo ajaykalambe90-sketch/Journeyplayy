@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1120" height="660" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6b76"/>
+    </marker>
+  </defs>
+
+  <text x="32" y="40" font-size="19" font-weight="700" fill="#16202a">JourneyPlay — system architecture</text>
+  <text x="32" y="62" font-size="13" fill="#5f6b76">Three tiers: a React SPA, an Express REST API, and a two-database persistence layer.</text>
+
+  <!-- Presentation tier -->
+  <rect x="32" y="92" width="330" height="300" rx="14" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="52" y="120" font-size="14" font-weight="700" fill="#16202a">Presentation tier</text>
+  <text x="52" y="140" font-size="12" fill="#5f6b76">Browser · React 19.3 + Vite 8</text>
+  <rect x="48" y="154" width="298" height="46" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="62" y="174" font-size="12.5" fill="#16202a">react-router-dom 7 · 12 pages</text>
+  <text x="62" y="191" font-size="11.5" fill="#5f6b76">AnimatedRoutes + ProtectedRoute</text>
+  <rect x="48" y="208" width="298" height="46" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="62" y="228" font-size="12.5" fill="#16202a">5 contexts · 9 hooks</text>
+  <text x="62" y="245" font-size="11.5" fill="#5f6b76">Auth, Booking, Trip, Theme, Toast</text>
+  <rect x="48" y="262" width="298" height="46" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="62" y="282" font-size="12.5" fill="#16202a">34 components + design system</text>
+  <text x="62" y="299" font-size="11.5" fill="#5f6b76">Framer Motion · Lucide icons · styles.css</text>
+  <rect x="48" y="316" width="298" height="60" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="62" y="336" font-size="12.5" fill="#16202a">services/api.js — one HTTP client</text>
+  <text x="62" y="353" font-size="11.5" fill="#5f6b76">fetch + bearer token, one-shot refresh</text>
+  <text x="62" y="368" font-size="11.5" fill="#5f6b76">on 401, typed ApiError</text>
+
+  <!-- Dev server / proxy -->
+  <rect x="400" y="176" width="230" height="132" rx="14" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="418" y="202" font-size="13.5" font-weight="700" fill="#16202a">Vite dev server</text>
+  <text x="418" y="222" font-size="12" fill="#485a68">127.0.0.1:5310</text>
+  <text x="418" y="245" font-size="11.5" fill="#5f6b76">serves /  and /assets</text>
+  <text x="418" y="262" font-size="11.5" fill="#5f6b76">proxy: /api → :4000</text>
+  <text x="418" y="279" font-size="11.5" fill="#5f6b76">(same-origin, no CORS)</text>
+  <text x="418" y="298" font-size="11.5" fill="#5f6b76">production: static dist/</text>
+
+  <!-- API tier -->
+  <rect x="670" y="92" width="418" height="300" rx="14" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="690" y="120" font-size="14" font-weight="700" fill="#16202a">Application tier — Express 5 API</text>
+  <text x="690" y="140" font-size="12" fill="#5f6b76">127.0.0.1:4000 · 35 route declarations</text>
+  <rect x="686" y="154" width="386" height="64" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="700" y="174" font-size="12.5" fill="#16202a">Middleware chain</text>
+  <text x="700" y="191" font-size="11.5" fill="#5f6b76">CORS allow-list → express.json → request log</text>
+  <text x="700" y="207" font-size="11.5" fill="#5f6b76">→ route → zod validate → JWT → error handler</text>
+  <rect x="686" y="226" width="386" height="88" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="700" y="246" font-size="12.5" fill="#16202a">Modules (routes → controller → service → repository)</text>
+  <text x="700" y="264" font-size="11.5" fill="#5f6b76">auth · trains · travel-bookings · hotels</text>
+  <text x="700" y="281" font-size="11.5" fill="#5f6b76">cabs · ott · local-guide</text>
+  <text x="700" y="300" font-size="11.5" fill="#5f6b76">shared: auth.js · validation.js · errorHandler.js</text>
+  <rect x="686" y="322" width="386" height="54" rx="9" fill="#ffffff" stroke="#e4dccd"/>
+  <text x="700" y="342" font-size="12.5" fill="#16202a">Cross-cutting: bcryptjs, jsonwebtoken, zod 4</text>
+  <text x="700" y="359" font-size="11.5" fill="#5f6b76">idempotent schema bootstrap + demo seed on boot</text>
+
+  <!-- Data tier -->
+  <rect x="32" y="430" width="330" height="190" rx="14" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="52" y="458" font-size="13.5" font-weight="700" fill="#16202a">PostgreSQL / PGlite</text>
+  <text x="52" y="478" font-size="11.5" fill="#5f6b76">driver chosen at boot: pg → fallback PGlite</text>
+  <text x="52" y="500" font-size="11.5" fill="#485a68">users · refresh_tokens · otp_codes</text>
+  <text x="52" y="518" font-size="11.5" fill="#485a68">transport_schedules · travel_bookings</text>
+  <text x="52" y="536" font-size="11.5" fill="#485a68">hotel_suggestions · hotel_bookings</text>
+  <text x="52" y="554" font-size="11.5" fill="#485a68">cab_bookings · ott_bundles</text>
+  <text x="52" y="572" font-size="11.5" fill="#485a68">local_recommendations · saved_places</text>
+  <text x="52" y="598" font-size="11" fill="#5f6b76">11 tables · FK cascade to users/bookings</text>
+
+  <rect x="400" y="430" width="300" height="110" rx="14" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="420" y="458" font-size="13.5" font-weight="700" fill="#16202a">MongoDB (optional)</text>
+  <text x="420" y="478" font-size="11.5" fill="#5f6b76">journeyplay-streaming.videos</text>
+  <text x="420" y="498" font-size="11.5" fill="#485a68">Mongoose model: title, genres,</text>
+  <text x="420" y="515" font-size="11.5" fill="#485a68">durationMinutes, contentPack</text>
+  <text x="420" y="533" font-size="11" fill="#5f6b76">API still starts if Mongo is down</text>
+
+  <rect x="740" y="430" width="348" height="110" rx="14" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="760" y="458" font-size="13.5" font-weight="700" fill="#16202a">External services (configured, stubbed)</text>
+  <text x="760" y="478" font-size="11.5" fill="#5f6b76">Razorpay · Uber / Ola · hotel partner API</text>
+  <text x="760" y="496" font-size="11.5" fill="#485a68">SendGrid / Twilio / Firebase — keys via .env</text>
+  <text x="760" y="518" font-size="11" fill="#5f6b76">demo build answers locally, no live charge</text>
+
+  <!-- arrows -->
+  <line x1="362" y1="242" x2="396" y2="242" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="330" y="234" font-size="10.5" fill="#5f6b76">HTTPS</text>
+  <line x1="632" y1="242" x2="666" y2="242" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="622" y="234" font-size="10.5" fill="#5f6b76">/api</text>
+  <line x1="197" y1="396" x2="197" y2="426" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="550" y1="396" x2="550" y2="426" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="879" y1="396" x2="879" y2="426" stroke="#5f6b76" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="470" y="414" font-size="10.5" fill="#5f6b76">SQL / driver calls</text>
+</svg>

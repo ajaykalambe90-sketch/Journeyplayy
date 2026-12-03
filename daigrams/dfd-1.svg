@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="800" viewBox="0 0 1360 800" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1360" height="800" fill="#ffffff"/>
+  <defs>
+    <marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6b76"/>
+    </marker>
+    <marker id="d1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0e6b60"/>
+    </marker>
+  </defs>
+  <text x="32" y="40" font-size="19" font-weight="700" fill="#16202a">JourneyPlay — data flow diagram, level 1</text>
+  <text x="32" y="62" font-size="13" fill="#5f6b76">Six processes, each writing to its own store. Circles are processes, bars are data stores, boxes are external agents.</text>
+
+  <!-- external agents -->
+  <rect x="40" y="330" width="180" height="70" rx="8" fill="#faf5ec" stroke="#16202a"/>
+  <text x="130" y="360" font-size="12.5" font-weight="700" fill="#16202a" text-anchor="middle">Traveller</text>
+  <text x="130" y="379" font-size="11" fill="#5f6b76" text-anchor="middle">browser</text>
+
+  <rect x="1240" y="150" width="100" height="64" rx="8" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="1290" y="176" font-size="11.6" font-weight="700" fill="#16202a" text-anchor="middle">Payment</text>
+  <text x="1290" y="194" font-size="10.8" fill="#5f6b76" text-anchor="middle">gateway</text>
+
+  <rect x="60" y="520" width="180" height="60" rx="8" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="150" y="544" font-size="11.6" font-weight="700" fill="#16202a" text-anchor="middle">Partners</text>
+  <text x="150" y="562" font-size="10.8" fill="#5f6b76" text-anchor="middle">cab dispatch · hotel stock</text>
+
+  <!-- row 1 processes -->
+  <circle cx="450" cy="180" r="54" fill="#ffffff" stroke="#0e6b60" stroke-width="2"/>
+  <text x="450" y="174" font-size="12.5" font-weight="700" fill="#16202a" text-anchor="middle">1.0 Auth</text>
+  <text x="450" y="192" font-size="10.6" fill="#5f6b76" text-anchor="middle">register · login</text>
+
+  <circle cx="760" cy="180" r="54" fill="#ffffff" stroke="#0e6b60" stroke-width="2"/>
+  <text x="760" y="174" font-size="12.5" font-weight="700" fill="#16202a" text-anchor="middle">2.0 Search</text>
+  <text x="760" y="192" font-size="10.6" fill="#5f6b76" text-anchor="middle">route · class · fare</text>
+
+  <circle cx="1070" cy="180" r="54" fill="#ffffff" stroke="#0e6b60" stroke-width="2"/>
+  <text x="1070" y="174" font-size="12.5" font-weight="700" fill="#16202a" text-anchor="middle">3.0 Booking</text>
+  <text x="1070" y="192" font-size="10.6" fill="#5f6b76" text-anchor="middle">passengers · PNR</text>
+
+  <!-- row 1 stores -->
+  <rect x="300" y="290" width="280" height="54" rx="4" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="314" y="312" font-size="11.5" font-weight="700" fill="#16202a">D1  users</text>
+  <text x="314" y="330" font-size="10.6" fill="#5f6b76">refresh_tokens · otp_codes</text>
+
+  <rect x="610" y="290" width="280" height="54" rx="4" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="624" y="312" font-size="11.5" font-weight="700" fill="#16202a">D2  schedules</text>
+  <text x="624" y="330" font-size="10.6" fill="#5f6b76">trains · buses · class_types</text>
+
+  <rect x="920" y="290" width="280" height="54" rx="4" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="934" y="312" font-size="11.5" font-weight="700" fill="#16202a">D3  travel_bookings</text>
+  <text x="934" y="330" font-size="10.6" fill="#5f6b76">trip anchor + payment status</text>
+
+  <!-- row 2 processes -->
+  <circle cx="450" cy="470" r="54" fill="#ffffff" stroke="#0e6b60" stroke-width="2"/>
+  <text x="450" y="464" font-size="12.5" font-weight="700" fill="#16202a" text-anchor="middle">4.0 Add-ons</text>
+  <text x="450" y="482" font-size="10.6" fill="#5f6b76" text-anchor="middle">hotel · cab consent</text>
+
+  <circle cx="760" cy="470" r="54" fill="#ffffff" stroke="#0e6b60" stroke-width="2"/>
+  <text x="760" y="464" font-size="12.5" font-weight="700" fill="#16202a" text-anchor="middle">5.0 Content</text>
+  <text x="760" y="482" font-size="10.6" fill="#5f6b76" text-anchor="middle">OTT packs · passes</text>
+
+  <circle cx="1070" cy="470" r="54" fill="#ffffff" stroke="#0e6b60" stroke-width="2"/>
+  <text x="1070" y="464" font-size="12.5" font-weight="700" fill="#16202a" text-anchor="middle">6.0 Guide</text>
+  <text x="1070" y="482" font-size="10.6" fill="#5f6b76" text-anchor="middle">places · saved list</text>
+
+  <!-- row 2 stores -->
+  <rect x="300" y="580" width="280" height="54" rx="4" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="314" y="602" font-size="11.5" font-weight="700" fill="#16202a">D4  hotels / cabs</text>
+  <text x="314" y="620" font-size="10.6" fill="#5f6b76">hotel_bookings · cab_bookings</text>
+
+  <rect x="610" y="580" width="280" height="54" rx="4" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="624" y="602" font-size="11.5" font-weight="700" fill="#16202a">D5  content catalogue</text>
+  <text x="624" y="620" font-size="10.6" fill="#5f6b76">MongoDB videos · ott_bundles</text>
+
+  <rect x="920" y="580" width="280" height="54" rx="4" fill="#faf5ec" stroke="#5f6b76"/>
+  <text x="934" y="602" font-size="11.5" font-weight="700" fill="#16202a">D6  local guide</text>
+  <text x="934" y="620" font-size="10.6" fill="#5f6b76">recommendations · saved_places</text>
+
+  <!-- traveller flows -->
+  <g stroke="#5f6b76" stroke-width="1.5" fill="none" marker-end="url(#d1)">
+    <path d="M220 350 L394 214"/>
+    <path d="M220 384 L394 442"/>
+    <path d="M130 328 L130 100 L700 100 L700 124"/>
+  </g>
+  <text x="252" y="286" font-size="10.4" fill="#5f6b76">credentials</text>
+  <text x="238" y="410" font-size="10.4" fill="#5f6b76">add-on choices</text>
+  <text x="300" y="92" font-size="10.4" fill="#5f6b76">from · to · date · passengers</text>
+
+  <!-- process flows -->
+  <g stroke="#0e6b60" stroke-width="1.5" fill="none" marker-end="url(#d1g)">
+    <path d="M504 180 L704 180"/>
+    <path d="M814 180 L1014 180"/>
+    <path d="M760 234 L760 414"/>
+    <path d="M1070 234 L1070 266"/>
+    <path d="M1070 240 L1070 372 L452 372 L452 414"/>
+    <path d="M450 234 L450 286"/>
+    <path d="M760 234 L760 286"/>
+    <path d="M450 524 L450 576"/>
+    <path d="M760 524 L760 576"/>
+    <path d="M1070 524 L1070 576"/>
+    <path d="M396 462 L246 516"/>
+  </g>
+  <text x="560" y="172" font-size="10.4" fill="#0e6b60">signed-in user</text>
+  <text x="852" y="172" font-size="10.4" fill="#0e6b60">results · fare</text>
+  <text x="772" y="402" font-size="10.4" fill="#0e6b60">pack catalogue</text>
+  <text x="884" y="386" font-size="10.4" fill="#0e6b60">booking id</text>
+  <text x="404" y="462" fill="none"> </text>
+  <text x="252" y="500" font-size="10.4" fill="#0e6b60">hold / dispatch</text>
+
+  <!-- payment -->
+  <path d="M1124 170 L1236 176" stroke="#5f6b76" stroke-width="1.5" fill="none" marker-end="url(#d1)"/>
+  <text x="1136" y="160" font-size="10.4" fill="#5f6b76">charge</text>
+
+  <rect x="60" y="680" width="1240" height="72" rx="10" fill="#faf5ec" stroke="#e4dccd"/>
+  <text x="76" y="706" font-size="11.4" fill="#16202a">Reading the diagram: 2.0 reads D2 and hands a priced itinerary to 3.0, which writes D3 and calls the payment gateway.</text>
+  <text x="76" y="726" font-size="11.4" fill="#16202a">Every later process receives the same booking id from D3, so hotel, cab, entertainment and guide data all hang off one trip.</text>
+  <text x="76" y="742" font-size="10.8" fill="#5f6b76">Dashed-by-design: Mongo is optional, so 5.0 falls back to the seeded catalogue when it is unreachable.</text>
+</svg>

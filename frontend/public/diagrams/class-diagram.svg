@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="800" fill="#ffffff"/>
+  <defs>
+    <marker id="cd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3a894"/>
+    </marker>
+  </defs>
+  <text x="32" y="40" font-size="19" font-weight="700" fill="#16202a">JourneyPlay — backend class / module diagram</text>
+  <text x="32" y="62" font-size="13" fill="#5f6b76">Route → controller → service → repository for every module; shared middleware and config are cross-cutting.</text>
+
+  <text x="56" y="100" font-size="11.5" font-weight="700" fill="#5f6b76">ROUTE</text>
+  <text x="300" y="100" font-size="11.5" font-weight="700" fill="#5f6b76">CONTROLLER</text>
+  <text x="580" y="100" font-size="11.5" font-weight="700" fill="#5f6b76">SERVICE</text>
+  <text x="920" y="100" font-size="11.5" font-weight="700" fill="#5f6b76">REPOSITORY / DRIVER</text>
+
+  <!-- Auth row -->
+  <rect x="40" y="116" width="230" height="96" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="56" y="138" font-size="12" font-weight="700" fill="#16202a">auth.routes.js</text>
+  <text x="56" y="158" font-size="10.9" fill="#485a68">POST /register · /verify-otp</text>
+  <text x="56" y="176" font-size="10.9" fill="#485a68">POST /login · /refresh · /logout</text>
+  <text x="56" y="194" font-size="10.9" fill="#485a68">GET /me (authenticate)</text>
+
+  <rect x="286" y="116" width="248" height="96" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="302" y="138" font-size="12" font-weight="700" fill="#16202a">auth.controller.js</text>
+  <text x="302" y="158" font-size="10.9" fill="#485a68">register · verifyOtp · login</text>
+  <text x="302" y="176" font-size="10.9" fill="#485a68">refresh · logout · me</text>
+  <text x="302" y="194" font-size="10.9" fill="#485a68">forgot / reset password</text>
+
+  <rect x="550" y="116" width="330" height="96" rx="9" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="566" y="138" font-size="12" font-weight="700" fill="#16202a">auth.service.js</text>
+  <text x="566" y="158" font-size="10.9" fill="#485a68">hash + compare (bcryptjs)</text>
+  <text x="566" y="176" font-size="10.9" fill="#485a68">issue / verify the JWT pair</text>
+  <text x="566" y="194" font-size="10.9" fill="#485a68">OTP issue, expiry, attempt counting</text>
+
+  <rect x="900" y="116" width="300" height="96" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="916" y="138" font-size="12" font-weight="700" fill="#16202a">auth.repositories.js</text>
+  <text x="916" y="158" font-size="10.9" fill="#485a68">findUserByEmail · createUser</text>
+  <text x="916" y="176" font-size="10.9" fill="#485a68">storeRefreshToken · revokeToken</text>
+  <text x="916" y="194" font-size="10.9" fill="#485a68">insertOtp · consumeOtp</text>
+
+  <!-- Travel row -->
+  <rect x="40" y="244" width="230" height="132" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="56" y="266" font-size="12" font-weight="700" fill="#16202a">travel routes</text>
+  <text x="56" y="286" font-size="10.9" fill="#485a68">train.routes.js</text>
+  <text x="56" y="304" font-size="10.9" fill="#485a68">booking.routes.js</text>
+  <text x="56" y="322" font-size="10.9" fill="#485a68">hotel.routes.js</text>
+  <text x="56" y="340" font-size="10.9" fill="#485a68">cab.routes.js</text>
+  <text x="56" y="358" font-size="10.9" fill="#485a68">ott.routes.js</text>
+  <text x="56" y="372" font-size="10.9" fill="#485a68">localGuide.routes.js</text>
+
+  <rect x="286" y="244" width="248" height="132" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="302" y="266" font-size="12" font-weight="700" fill="#16202a">controllers</text>
+  <text x="302" y="286" font-size="10.9" fill="#485a68">searchTrains · getTrain</text>
+  <text x="302" y="304" font-size="10.9" fill="#485a68">createBooking · payBooking</text>
+  <text x="302" y="322" font-size="10.9" fill="#485a68">cancelBooking · getTrip</text>
+  <text x="302" y="340" font-size="10.9" fill="#485a68">hotel / cab / ott controllers</text>
+  <text x="302" y="358" font-size="10.9" fill="#485a68">localGuide.controller.js</text>
+
+  <rect x="550" y="244" width="330" height="132" rx="9" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="566" y="266" font-size="12" font-weight="700" fill="#16202a">services</text>
+  <text x="566" y="286" font-size="10.9" fill="#485a68">train.service.js — search, fare</text>
+  <text x="566" y="304" font-size="10.9" fill="#485a68">trip.service.js — assemble trip view</text>
+  <text x="566" y="322" font-size="10.9" fill="#485a68">hotel.service.js — suggest, book</text>
+  <text x="566" y="340" font-size="10.9" fill="#485a68">cab.service.js — estimate, consent FSM</text>
+  <text x="566" y="358" font-size="10.9" fill="#485a68">ottBundle · localGuide · videoCatalog</text>
+
+  <rect x="900" y="244" width="300" height="132" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="916" y="266" font-size="12" font-weight="700" fill="#16202a">travel.repositories.js</text>
+  <text x="916" y="286" font-size="10.9" fill="#485a68">findSchedules(route, type, date)</text>
+  <text x="916" y="304" font-size="10.9" fill="#485a68">insertBooking · markPaid</text>
+  <text x="916" y="322" font-size="10.9" fill="#485a68">findTripByUser · insertHotelBooking</text>
+  <text x="916" y="340" font-size="10.9" fill="#485a68">upsertCabBooking · ott bundle rows</text>
+  <text x="916" y="358" font-size="10.9" fill="#485a68">recommendations · saved places</text>
+
+  <!-- validation + models -->
+  <rect x="286" y="404" width="248" height="86" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="302" y="426" font-size="12" font-weight="700" fill="#16202a">travel.schemas.js</text>
+  <text x="302" y="446" font-size="10.9" fill="#485a68">zod: searchSchema, bookSchema,</text>
+  <text x="302" y="464" font-size="10.9" fill="#485a68">hotelSuggestSchema, cabConsentSchema</text>
+
+  <rect x="550" y="404" width="330" height="86" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="566" y="426" font-size="12" font-weight="700" fill="#16202a">contentPacks.js · videoCatalog.service.js</text>
+  <text x="566" y="446" font-size="10.9" fill="#485a68">static bundle definitions + duration maths</text>
+  <text x="566" y="464" font-size="10.9" fill="#485a68">Mongo query with a seeded fallback</text>
+
+  <rect x="900" y="404" width="300" height="86" rx="9" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="916" y="426" font-size="12" font-weight="700" fill="#16202a">models/video.model.js</text>
+  <text x="916" y="446" font-size="10.9" fill="#485a68">Mongoose schema for the streaming</text>
+  <text x="916" y="464" font-size="10.9" fill="#485a68">catalogue (title, genres, duration)</text>
+
+  <!-- shared -->
+  <rect x="40" y="520" width="1160" height="118" rx="12" fill="#faf5ec" stroke="#d3c8b5"/>
+  <text x="60" y="546" font-size="12.5" font-weight="700" fill="#16202a">shared/middleware — applied before any controller</text>
+  <text x="60" y="572" font-size="11" fill="#485a68">authenticate — verifies the bearer JWT, reloads the user row from PostgreSQL</text>
+  <text x="60" y="592" font-size="11" fill="#485a68">authorizeRoles(...roles) — 403 unless req.user.role matches (traveller today)</text>
+  <text x="60" y="612" font-size="11" fill="#485a68">validate(schema) — zod parse of body/query, 422 with field errors</text>
+  <text x="700" y="572" font-size="11" fill="#485a68">optionalAuth — attaches req.user when a token is present</text>
+  <text x="700" y="592" font-size="11" fill="#485a68">errorHandler / notFoundHandler — one JSON error shape</text>
+  <text x="700" y="612" font-size="11" fill="#485a68">CORS allow-list: configured origin + loopback in development</text>
+
+  <!-- config -->
+  <rect x="40" y="660" width="1160" height="112" rx="12" fill="#ffffff" stroke="#d3c8b5"/>
+  <text x="60" y="686" font-size="12.5" font-weight="700" fill="#16202a">config — environment and connections</text>
+  <text x="60" y="712" font-size="11" fill="#485a68">env.js — dotenv (override mode), grouped config: server, postgres, mongo, jwt, partners, notifications, redis, cors</text>
+  <text x="60" y="732" font-size="11" fill="#485a68">db.postgres.js — pg pool with a PGlite (WASM) fallback; initializeSchema() replays migrations/schema.sql</text>
+  <text x="60" y="752" font-size="11" fill="#485a68">db.mongo.js — Mongoose connection, optional; isConnected() gates catalogue reads; graceful shutdown on SIGINT/SIGTERM</text>
+
+  <!-- arrows -->
+  <g stroke="#b3a894" stroke-width="1.4" marker-end="url(#cd)">
+    <line x1="270" y1="164" x2="282" y2="164"/>
+    <line x1="534" y1="164" x2="546" y2="164"/>
+    <line x1="880" y1="164" x2="896" y2="164"/>
+    <line x1="270" y1="310" x2="282" y2="310"/>
+    <line x1="534" y1="310" x2="546" y2="310"/>
+    <line x1="880" y1="310" x2="896" y2="310"/>
+  </g>
+</svg>
